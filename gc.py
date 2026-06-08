@@ -284,7 +284,7 @@ class GC():
             # base = a*t+b
             base = np.linspace(y[0], y[-1], y.size)
             
-            areas.append(np.trapz(y-base, t, dx=np.diff(t).mean())*60) # unit of µV*s
+            areas.append(np.trapezoid(y-base, t, dx=np.diff(t).mean())*60) # unit of µV*s
             
             if plot:
                 idx_label = idx.start+i if idx.start is not None else i
